@@ -1,0 +1,401 @@
+@import "tailwindcss";
+
+@theme {
+  --color-azul: #0b3a8c;
+  --color-azul-escuro: #071f4d;
+  --color-azul-medio: #0e4aa8;
+  --color-nevoa: #eef3fb;
+  --color-amarelo: #ffc20e;
+  --color-amarelo-claro: #ffd65a;
+  --color-vermelho: #c8211b;
+  --color-tinta: #0d1b33;
+
+  --font-display: "Sora Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-saida: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-white font-sans text-tinta antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+
+  /* Foco visível: vermelho em fundo claro, amarelo em fundo azul. */
+  :focus-visible {
+    outline: 3px solid var(--color-vermelho);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .tema-escuro :focus-visible {
+    outline-color: var(--color-amarelo);
+  }
+
+  .tema-amarelo :focus-visible {
+    outline-color: var(--color-azul-escuro);
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+
+  .titulo-secao {
+    @apply font-display text-3xl leading-[1.1] font-bold tracking-tight sm:text-4xl lg:text-5xl;
+  }
+
+  /* Sublinhado amarelo em palavras de destaque. */
+  .grifo {
+    background-image: linear-gradient(var(--color-amarelo), var(--color-amarelo));
+    background-repeat: no-repeat;
+    background-size: 100% 0.22em;
+    background-position: 0 92%;
+    padding-inline: 0.04em;
+  }
+
+  .grifo-vermelho {
+    background-image: linear-gradient(var(--color-vermelho), var(--color-vermelho));
+    background-repeat: no-repeat;
+    background-size: 100% 0.14em;
+    background-position: 0 96%;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xl px-6 py-3 font-display text-[0.95rem] font-semibold whitespace-nowrap;
+    transition: transform 0.25s var(--ease-saida);
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .btn-primario {
+    @apply bg-amarelo text-azul-escuro shadow-[0_10px_30px_-12px_rgba(255,194,14,0.7)];
+  }
+
+  .btn-vermelho {
+    @apply bg-vermelho text-white;
+  }
+
+  .btn-contorno-claro {
+    @apply border-2 border-white/40 text-white;
+  }
+
+  .btn-contorno-escuro {
+    @apply border-2 border-azul/25 text-azul;
+  }
+
+  .btn-escuro {
+    @apply bg-azul-escuro text-white;
+  }
+
+  .seta {
+    transition: transform 0.25s var(--ease-saida);
+  }
+
+  .btn:hover .seta,
+  .link-seta:hover .seta,
+  .group:hover .seta {
+    transform: translateX(4px);
+  }
+
+  /* Textura de asfalto bem sutil, usada nos espaços de foto. */
+  .textura-clara {
+    background-image: radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1.2px);
+    background-size: 14px 14px;
+  }
+
+  .textura-azul {
+    background-image: radial-gradient(rgb(11 58 140 / 0.1) 1px, transparent 1.2px);
+    background-size: 14px 14px;
+  }
+
+  /* Faixa central tracejada (linha de pista), na horizontal. */
+  .faixa-central {
+    background-image: repeating-linear-gradient(
+      90deg,
+      currentColor 0 36px,
+      transparent 36px 64px
+    );
+  }
+
+  /* Seções que têm a pista com o carrinho na lateral direita: abre espaço para ela. */
+  @media (min-width: 1024px) {
+    .com-pista {
+      padding-right: 11rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .com-pista {
+      padding-right: 13rem;
+    }
+  }
+
+  @media (min-width: 1536px) {
+    .com-pista {
+      padding-right: 6.5rem;
+    }
+  }
+
+  /* Placas de trânsito decorativas: balançam no hover. */
+  .placa {
+    transition: transform 0.4s var(--ease-saida);
+    transform-origin: 50% 100%;
+  }
+
+  .placa:hover {
+    transform: rotate(-5deg);
+  }
+
+  /* Faixa de pedestre horizontal: blocos retangulares repetidos. */
+  .faixa-pedestre {
+    background-image: repeating-linear-gradient(
+      90deg,
+      currentColor 0 44px,
+      transparent 44px 80px
+    );
+  }
+}
+
+/* Animações do topo em CSS: o conteúdo do hero nunca depende do JS para aparecer. */
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes surgir-lado {
+  from {
+    opacity: 0;
+    transform: translate3d(28px, 0, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes flutuar {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes deslizar-faixa {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-80px, 0, 0);
+  }
+}
+
+/* Hero em carrossel (MODELOHERO2) */
+@keyframes hero-zoom {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+
+@keyframes hero-pista {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-64px, 0, 0); }
+}
+
+.hero-zoom {
+  animation: hero-zoom 7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-seta {
+  @apply pointer-events-auto absolute top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-azul shadow-[0_10px_25px_-10px_rgba(7,31,77,0.55)] ring-1 ring-azul/10 backdrop-blur-sm transition-[scale,background-color] duration-300 hover:scale-110 hover:bg-white active:scale-95 lg:h-12 lg:w-12;
+}
+
+.hero-pista {
+  animation: hero-pista 1.6s linear infinite;
+}
+
+/* Carrinhos na pista do fim da página: cada um passa em 20% do ciclo e espera a vez. */
+@keyframes carrinho-direita {
+  0% { transform: translate3d(-90px, 0, 0); }
+  20%, 100% { transform: translate3d(calc(100vw + 90px), 0, 0); }
+}
+
+@keyframes carrinho-esquerda {
+  0% { transform: translate3d(calc(100vw + 90px), 0, 0); }
+  20%, 100% { transform: translate3d(-90px, 0, 0); }
+}
+
+.carrinho {
+  will-change: transform;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+
+.carrinho-direita { animation-name: carrinho-direita; }
+.carrinho-esquerda { animation-name: carrinho-esquerda; }
+
+@media (prefers-reduced-motion: reduce) {
+  .carrinho { display: none; }
+}
+
+@keyframes abrir-painel {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.anima-topo {
+  animation: surgir 0.8s var(--ease-saida) both;
+  animation-delay: var(--atraso, 0ms);
+}
+
+.anima-topo-lado {
+  animation: surgir-lado 1s var(--ease-saida) both;
+  animation-delay: var(--atraso, 0ms);
+}
+
+.anima-flutuar {
+  animation: flutuar 5s ease-in-out infinite;
+}
+
+.anima-faixa {
+  animation: deslizar-faixa 3.5s linear infinite;
+}
+
+.anima-painel {
+  animation: abrir-painel 0.35s var(--ease-saida) both;
+}
+
+.anima-entrada-float {
+  animation: surgir 0.6s var(--ease-saida) 1.2s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Seta do <select> do formulário (amarela, sobre fundo azul). */
+.select-seta {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23FFC20E' stroke-width='2.2' viewBox='0 0 24 24'><path d='m6 9 6 6 6-6'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 20px;
+}
+
+/* Semáforo: ciclo verde → amarelo → vermelho, animando só a opacidade das luzes. */
+@keyframes luz-verde {
+  0%, 44% { opacity: 1; }
+  45%, 100% { opacity: 0; }
+}
+
+@keyframes luz-amarela {
+  0%, 44% { opacity: 0; }
+  45%, 59% { opacity: 1; }
+  60%, 100% { opacity: 0; }
+}
+
+@keyframes luz-vermelha {
+  0%, 59% { opacity: 0; }
+  60%, 100% { opacity: 1; }
+}
+
+@keyframes pulsar-luz {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.semaforo-ciclo .luz-verde { animation: luz-verde 3.6s linear infinite; }
+.semaforo-ciclo .luz-amarela { animation: luz-amarela 3.6s linear infinite; }
+.semaforo-ciclo .luz-vermelha { animation: luz-vermelha 3.6s linear infinite; }
+.semaforo-verde .luz-verde { animation: pulsar-luz 2.4s ease-in-out infinite; }
+
+/* Com movimento reduzido, o semáforo fica parado no verde. */
+@media (prefers-reduced-motion: reduce) {
+  .semaforo-ciclo .luz-verde { animation: none; opacity: 1; }
+  .semaforo-ciclo .luz-amarela,
+  .semaforo-ciclo .luz-vermelha { animation: none; opacity: 0; }
+}
+
+/* Faixa de avaliações: rola sozinha (só transform), pausa no hover/foco. */
+@keyframes rolar-avaliacoes {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(calc(-50% - 0.5rem), 0, 0); }
+}
+
+.faixa-avaliacoes-trilho {
+  animation: rolar-avaliacoes 45s linear infinite;
+}
+
+/* Faixa de fotos: mesmo movimento, sentido contrário */
+.faixa-fotos-trilho {
+  animation: rolar-avaliacoes 60s linear infinite reverse;
+}
+
+.faixa-fotos:hover .faixa-fotos-trilho,
+.faixa-avaliacoes:hover .faixa-avaliacoes-trilho,
+.faixa-avaliacoes:focus-within .faixa-avaliacoes-trilho {
+  animation-play-state: paused;
+}
+
+/* Com movimento reduzido: sem rolagem automática, o usuário arrasta. */
+@media (prefers-reduced-motion: reduce) {
+  .faixa-avaliacoes { overflow-x: auto; }
+  .faixa-avaliacoes-trilho { animation: none; }
+  .faixa-fotos { overflow-x: auto; }
+  .faixa-fotos-trilho { animation: none; }
+}
