@@ -3,6 +3,7 @@
 // Para voltar: (1) copie este arquivo para components/secoes/Hero.tsx, substituindo o atual;
 // (2) em app/page.tsx troque <Header solidoSempre /> por <Header /> (header volta a ser transparente no topo).
 // O carrossel (components/HeroCarrossel.tsx e public/imagens/hero/hero-0*.webp) pode ficar ou ser apagado.
+// (3) o header ficou mais alto e ganhou a faixa de cima (WhatsApp + horário): aumente o pt do <section> deste hero em ~4rem (ex.: pt-28 -> pt-44, lg:pt-40 -> lg:pt-52).
 // O CSS usado (anima-topo, anima-flutuar, semáforo, faixa-pedestre) continua em app/globals.css.
 
 import { ArrowRight, Car, Clock, MapPin, Motorbike, UserRound } from "lucide-react";

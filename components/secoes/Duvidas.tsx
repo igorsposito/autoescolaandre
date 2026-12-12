@@ -1,7 +1,6 @@
-import { MessageCircle } from "lucide-react";
+import Image from "next/image";
 import { WhatsAppIcon } from "@/components/icones";
 import { Acordeao } from "@/components/Acordeao";
-import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
 import { Reveal } from "@/components/Reveal";
 import { PlacaAtencao } from "@/components/Sinalizacao";
 import { perguntas } from "@/lib/faq";
@@ -26,10 +25,14 @@ export function Duvidas() {
           <div className="relative mt-32 hidden max-w-sm lg:block">
             {/* Placa antes da foto no DOM: sai de trás dela, com o poste escondido. */}
             <PlacaAtencao simbolo="?" poste={60} className="absolute -top-[5.6rem] right-8 h-40 w-auto drop-shadow-[0_15px_20px_rgba(0,0,0,0.35)]" />
-            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-[0_30px_50px_-25px_rgba(0,0,0,0.6)]">
-              {/* TODO: foto do atendimento/recepção. Trocar por:
-                  <Image src="/imagens/equipe/atendimento.jpg" alt="Atendimento na recepção da Autoescola André" fill sizes="384px" className="object-cover" /> */}
-              <PhotoPlaceholder tom="claro" icone={MessageCircle} legenda="Atendimento na recepção" />
+            <div className="group relative aspect-[4/3] overflow-hidden rounded-3xl shadow-[0_30px_50px_-25px_rgba(0,0,0,0.6)]">
+              <Image
+                src="/imagens/moto/aula-moto-05.webp"
+                alt="Instrutor da Autoescola André explicando a aluna durante a aula prática de moto"
+                fill
+                sizes="384px"
+                className="object-cover object-[center_60%] transition-transform duration-700 ease-out group-hover:scale-105"
+              />
             </div>
           </div>
         </Reveal>

@@ -9,7 +9,7 @@ export function Rodape() {
   return (
     <footer className="tema-escuro bg-azul-escuro pt-16 pb-28 text-white sm:pb-12 lg:pt-20">
       <div className="container-site">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
+        <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Logo alt={site.nome} className="h-16 sm:h-20" />
             <p className="mt-5 max-w-xs leading-relaxed text-white/70">
@@ -37,7 +37,7 @@ export function Rodape() {
             </div>
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="hidden lg:col-span-3 lg:block">
             <h2 className="font-display text-sm font-semibold tracking-wide text-amarelo uppercase">Endereço</h2>
             <address className="mt-4 leading-relaxed text-white/80 not-italic">
               {site.endereco.logradouro}, {site.endereco.numero}, {site.endereco.complemento}
@@ -56,7 +56,7 @@ export function Rodape() {
             </p>
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="hidden lg:col-span-3 lg:block">
             <h2 className="font-display text-sm font-semibold tracking-wide text-amarelo uppercase">Horários</h2>
             <dl className="mt-4 space-y-2 text-white/80">
               {site.horarios.map((h) => (
@@ -68,7 +68,7 @@ export function Rodape() {
             </dl>
           </div>
 
-          <nav aria-label="Rodapé" className="lg:col-span-2">
+          <nav aria-label="Rodapé" className="hidden lg:col-span-2 lg:block">
             <h2 className="font-display text-sm font-semibold tracking-wide text-amarelo uppercase">Links</h2>
             <ul className="mt-4 space-y-2">
               {navegacao.map((item) => (

@@ -1,6 +1,6 @@
-import { BookOpen, Info } from "lucide-react";
+import Image from "next/image";
+import { Info } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icones";
-import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
 import { Reveal, RevealItem, RevealList } from "@/components/Reveal";
 import { mensagens, whatsappLink } from "@/lib/site";
 
@@ -38,7 +38,7 @@ export function ComoFunciona() {
   return (
     <section id="como-funciona" className="tema-escuro relative isolate overflow-hidden bg-azul-escuro py-20 text-white sm:py-24 lg:py-32">
 
-      <div className="container-site com-pista grid gap-14 lg:grid-cols-12 lg:gap-10">
+      <div className="container-site com-pista grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
             <Reveal>
@@ -51,8 +51,8 @@ export function ComoFunciona() {
             </Reveal>
 
             <Reveal delay={0.1}>
-              <div className="mt-10 flex gap-4 rounded-2xl border-l-4 border-amarelo bg-white/[0.06] p-6">
-                <Info size={22} className="mt-0.5 shrink-0 text-amarelo" aria-hidden="true" />
+              <div className="mt-10 flex gap-4 rounded-2xl border-l-4 border-amarelo bg-white/[0.06] p-5 sm:p-6">
+                <Info size={22} className="mt-0.5 hidden shrink-0 text-amarelo sm:block" aria-hidden="true" />
                 <div>
                   <p className="leading-relaxed text-white/90">
                     As regras para tirar a CNH mudaram recentemente. Pergunte no WhatsApp como fica o seu caso.
@@ -70,10 +70,14 @@ export function ComoFunciona() {
               </div>
             </Reveal>
 
-            <Reveal delay={0.18} className="mt-8 hidden aspect-[16/10] overflow-hidden rounded-2xl sm:block">
-              {/* TODO: foto de aula teórica em sala. Trocar por:
-                  <Image src="/imagens/equipe/aula-teorica.jpg" alt="Aula teórica na Autoescola André" fill sizes="(min-width: 1024px) 400px, 100vw" className="object-cover" /> */}
-              <PhotoPlaceholder icone={BookOpen} legenda="Aula teórica em sala" />
+            <Reveal delay={0.18} className="group relative mt-8 hidden aspect-[16/10] overflow-hidden rounded-2xl sm:block">
+              <Image
+                src="/imagens/moto/aula-moto-04.webp"
+                alt="Pista de treino com alunos em aula prática de moto e instrutores da Autoescola André"
+                fill
+                sizes="(min-width: 1024px) 400px, 90vw"
+                className="object-cover object-[center_62%] transition-transform duration-700 ease-out group-hover:scale-105"
+              />
             </Reveal>
           </div>
         </div>

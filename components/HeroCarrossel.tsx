@@ -21,7 +21,7 @@ const slides: Slide[] = [
     src: "/imagens/hero/hero-01.webp",
     alt: "Carro azul e branco cercado de placas de trânsito, semáforo e cavaletes de obra",
     // Zoom leve ancorado à direita: tira a logo do canto esquerdo da arte de baixo do título.
-    posicao: "lg:origin-right lg:scale-[1.22] lg:object-[85%_50%]",
+    posicao: "origin-right scale-[1.12] object-[100%_50%] lg:scale-[1.22] lg:object-[85%_50%]",
     titulo: (
       <>
         Tire sua CNH de carro ou moto <span className="grifo whitespace-nowrap">em Ipatinga</span>
@@ -35,7 +35,7 @@ const slides: Slide[] = [
   {
     src: "/imagens/hero/hero-02.webp",
     alt: "Moto esportiva vermelha em uma pista com cones e faixa de pedestre",
-    posicao: "lg:object-[50%_50%]",
+    posicao: "object-[60%_50%] lg:object-[50%_50%]",
     titulo: (
       <>
         Aprenda a pilotar moto <span className="grifo whitespace-nowrap">com segurança</span>
@@ -49,7 +49,7 @@ const slides: Slide[] = [
   {
     src: "/imagens/hero/hero-03.webp",
     alt: "Carteira de habilitação com chave de carro, placas de trânsito e semáforo",
-    posicao: "lg:object-[100%_50%]",
+    posicao: "object-[100%_50%] lg:object-[100%_50%]",
     titulo: (
       <>
         Já tem CNH? Adicione categoria ou <span className="grifo whitespace-nowrap">renove</span>
@@ -97,11 +97,12 @@ export function HeroCarrossel() {
       aria-label="Destaques da Autoescola André"
       className="relative flex flex-col lg:block lg:min-h-[clamp(36rem,calc(100svh-4.5rem),46rem)]"
     >
-      {/* Imagens + setas. No celular fica embaixo do texto; no desktop cobre o hero e a imagem ocupa a direita. */}
-      <div className="relative order-2 lg:pointer-events-none lg:absolute lg:inset-0">
+      {/* Imagens + setas. No celular a imagem vem primeiro, com sombra embaixo, e o texto sobe por cima dela;
+          no desktop cobre o hero e a imagem ocupa a direita. */}
+      <div className="relative order-1 lg:pointer-events-none lg:absolute lg:inset-0">
         {/* Clicar e segurar na imagem pausa; soltar continua. */}
         <div
-          className="anima-topo relative aspect-[16/9] w-full touch-pan-y select-none [-webkit-touch-callout:none] lg:pointer-events-auto lg:absolute lg:inset-y-0 lg:right-0 lg:left-[36%] lg:aspect-auto lg:w-auto lg:[mask-image:linear-gradient(to_right,transparent,transparent_14%,black_45%)] xl:left-[28%]"
+          className="anima-topo relative aspect-[4/3] w-full touch-pan-y sm:aspect-[16/9] select-none [-webkit-touch-callout:none] lg:pointer-events-auto lg:absolute lg:inset-y-0 lg:right-0 lg:left-[36%] lg:aspect-auto lg:w-auto lg:[mask-image:linear-gradient(to_right,transparent,transparent_14%,black_45%)] xl:left-[28%]"
           onPointerDown={() => setSegurando(true)}
           onPointerUp={soltar}
           onPointerCancel={soltar}
@@ -130,18 +131,20 @@ export function HeroCarrossel() {
               />
             </div>
           ))}
+          {/* Sombra embaixo da imagem (só celular/tablet): o texto entra por cima dela. */}
+          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[#f4f7fc] via-[#f4f7fc]/70 to-transparent lg:hidden" />
         </div>
 
-        <button type="button" onClick={() => ir(-1)} aria-label="Imagem anterior" className="hero-seta left-2 sm:left-4 lg:left-3">
+        <button type="button" onClick={() => ir(-1)} aria-label="Imagem anterior" className="hero-seta top-[38%] left-2 sm:left-4 lg:top-1/2 lg:left-3">
           <ChevronLeft size={24} aria-hidden="true" />
         </button>
-        <button type="button" onClick={() => ir(1)} aria-label="Próxima imagem" className="hero-seta right-2 sm:right-4 lg:right-5">
+        <button type="button" onClick={() => ir(1)} aria-label="Próxima imagem" className="hero-seta top-[38%] right-2 sm:right-4 lg:top-1/2 lg:right-5">
           <ChevronRight size={24} aria-hidden="true" />
         </button>
       </div>
 
       {/* Textos: os três ficam empilhados na mesma célula (altura fixa, sem pulo) e só o ativo aparece. */}
-      <div className="container-site relative z-10 order-1 flex items-center py-12 sm:py-16 lg:pointer-events-none lg:min-h-[inherit] lg:py-16">
+      <div className="container-site relative z-10 order-2 -mt-20 flex items-center pb-12 sm:-mt-32 sm:pb-16 lg:pointer-events-none lg:mt-0 lg:min-h-[inherit] lg:py-16">
         <div className="max-w-xl lg:pointer-events-auto lg:ml-6 lg:max-w-[25rem] xl:max-w-[34rem] 2xl:ml-0">
           <div className="anima-topo grid">
             {slides.map((s, i) => {

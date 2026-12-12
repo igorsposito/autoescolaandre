@@ -7,21 +7,34 @@ import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useSta
  * Aprovados). Conforme a página rola, o carrinho desce pela pista, acende a
  * faixa central atrás dele e para na linha de chegada.
  *
- * Só aparece em telas grandes (lg+). O conteúdo das seções usa a classe
+ * Aparece em todas as telas: no celular é uma pista estreita colada na borda
+ * direita (asfalto e carro em escala menor). O conteúdo das seções usa a classe
  * `com-pista` para abrir espaço para ela.
  * Desempenho: um único listener de scroll (passivo + requestAnimationFrame)
  * que só altera atributos de transform e stroke-dashoffset.
  */
 
-const ESTRADA = 58; // largura do asfalto, em px
+const ESTRADA = 58; // largura do asfalto no desktop, em px
 const ALTURA_CARRO_NA_TELA = 0.55; // o carro fica a ~55% da altura da janela
 
-type Geometria = { largura: number; altura: number; d: string; dPista: string; fimX: number; fimY: number };
+type Geometria = {
+  largura: number;
+  altura: number;
+  d: string;
+  dPista: string;
+  fimX: number;
+  fimY: number;
+  estrada: number; // largura do asfalto nesta tela
+  k: number; // escala do carro e dos detalhes (1 no desktop)
+};
 
 function montarGeometria(largura: number, altura: number): Geometria {
   const inicioY = -80;
   const fimY = altura - 170;
-  const xs = [largura * 0.66, largura * 0.34];
+  const pequena = largura < 120; // celular/tablet: pista estreita
+  const estrada = pequena ? Math.round(largura * 0.5) : ESTRADA;
+  const k = estrada / ESTRADA;
+  const xs = pequena ? [largura * 0.6, largura * 0.4] : [largura * 0.66, largura * 0.34];
   const trechos = Math.max(2, Math.round((fimY - inicioY) / 720));
   const passo = (fimY - inicioY) / trechos;
 
@@ -35,7 +48,7 @@ function montarGeometria(largura: number, altura: number): Geometria {
     x = nx;
     y = ny;
   }
-  return { largura, altura, d, dPista: `${d} L ${x} ${altura + 40}`, fimX: x, fimY: y };
+  return { largura, altura, d, dPista: `${d} L ${x} ${altura + 40}`, fimX: x, fimY: y, estrada, k };
 }
 
 export function PistaRolagem({ children }: { children: ReactNode }) {
@@ -44,10 +57,11 @@ export function PistaRolagem({ children }: { children: ReactNode }) {
   const caminhoRef = useRef<SVGPathElement>(null);
   const rastroRef = useRef<SVGPathElement>(null);
   const carroRef = useRef<SVGGElement>(null);
-  const tabela = useRef<{ comprimento: number; ys: Float32Array; reduzido: boolean }>({
+  const tabela = useRef<{ comprimento: number; ys: Float32Array; reduzido: boolean; k: number }>({
     comprimento: 0,
     ys: new Float32Array(0),
     reduzido: false,
+    k: 1,
   });
   const [geo, setGeo] = useState<Geometria | null>(null);
 
@@ -98,7 +112,10 @@ export function PistaRolagem({ children }: { children: ReactNode }) {
     const b = caminho.getPointAtLength(Math.min(t.comprimento, comprimento + 2));
     const angulo = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI - 90;
 
-    carro.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${angulo.toFixed(1)})`);
+    carro.setAttribute(
+      "transform",
+      `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${angulo.toFixed(1)}) scale(${t.k})`,
+    );
     rastro.style.strokeDashoffset = String(t.comprimento - comprimento);
   }, []);
 
@@ -117,6 +134,7 @@ export function PistaRolagem({ children }: { children: ReactNode }) {
       comprimento,
       ys,
       reduzido: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+      k: geo.k,
     };
     if (rastroRef.current) rastroRef.current.style.strokeDasharray = `${comprimento} ${comprimento}`;
     posicionar();
@@ -150,7 +168,7 @@ export function PistaRolagem({ children }: { children: ReactNode }) {
       <div
         ref={camadaRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-[150px] [mask-image:linear-gradient(to_bottom,transparent,black_120px,black_calc(100%-70px),transparent)] lg:block xl:w-[190px] 2xl:right-[calc((100vw-80rem)/2-7rem)]"
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-[52px] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_120px,black_calc(100%-70px),transparent)] sm:w-[68px] lg:w-[150px] lg:overflow-visible xl:w-[190px] 2xl:right-[calc((100vw-80rem)/2-7rem)]"
       >
         {geo && (
           <svg width={geo.largura} height={geo.altura} viewBox={`0 0 ${geo.largura} ${geo.altura}`} className="block overflow-visible">
@@ -207,26 +225,26 @@ export function PistaRolagem({ children }: { children: ReactNode }) {
 
             {/* Sombra, acostamento (linhas de borda brancas) e asfalto */}
             {/* sombra suave em camadas (sem filtro, para não pesar na rolagem) */}
-            <path d={geo.dPista} fill="none" stroke="#000" strokeOpacity="0.07" strokeWidth={ESTRADA + 34} />
-            <path d={geo.dPista} fill="none" stroke="#000" strokeOpacity="0.1" strokeWidth={ESTRADA + 24} />
-            <path d={geo.dPista} fill="none" stroke="#000" strokeOpacity="0.18" strokeWidth={ESTRADA + 16} />
+            <path d={geo.dPista} fill="none" stroke="#000" strokeOpacity="0.07" strokeWidth={geo.estrada + 34 * geo.k} />
+            <path d={geo.dPista} fill="none" stroke="#000" strokeOpacity="0.1" strokeWidth={geo.estrada + 24 * geo.k} />
+            <path d={geo.dPista} fill="none" stroke="#000" strokeOpacity="0.18" strokeWidth={geo.estrada + 16 * geo.k} />
             {/* meio-fio branco com borda escura */}
-            <path d={geo.dPista} fill="none" stroke="#9aa4b4" strokeWidth={ESTRADA + 11} />
-            <path d={geo.dPista} fill="none" stroke="#f4f7fb" strokeWidth={ESTRADA + 8} />
+            <path d={geo.dPista} fill="none" stroke="#9aa4b4" strokeWidth={geo.estrada + 11 * geo.k} />
+            <path d={geo.dPista} fill="none" stroke="#f4f7fb" strokeWidth={geo.estrada + 8 * geo.k} />
             {/* asfalto com abaulamento: bordas mais escuras, centro mais claro */}
-            <path d={geo.dPista} fill="none" stroke="#0c121f" strokeWidth={ESTRADA} />
-            <path d={geo.dPista} fill="none" stroke="#151d2f" strokeWidth={ESTRADA - 8} />
-            <path d={geo.dPista} fill="none" stroke="#1b2438" strokeWidth={ESTRADA - 20} />
-            <path d={geo.dPista} fill="none" stroke="#212b42" strokeOpacity="0.8" strokeWidth={ESTRADA - 34} />
+            <path d={geo.dPista} fill="none" stroke="#0c121f" strokeWidth={geo.estrada} />
+            <path d={geo.dPista} fill="none" stroke="#151d2f" strokeWidth={geo.estrada - 8 * geo.k} />
+            <path d={geo.dPista} fill="none" stroke="#1b2438" strokeWidth={geo.estrada - 20 * geo.k} />
+            <path d={geo.dPista} fill="none" stroke="#212b42" strokeOpacity="0.8" strokeWidth={geo.estrada - 34 * geo.k} />
             {/* Faixa central tracejada (apagada) */}
-            <path d={geo.dPista} fill="none" stroke="#ffc20e" strokeOpacity="0.35" strokeWidth="3" strokeDasharray="16 14" />
+            <path d={geo.dPista} fill="none" stroke="#ffc20e" strokeOpacity="0.35" strokeWidth={3 * Math.max(geo.k, 0.7)} strokeDasharray={`${16 * geo.k} ${14 * geo.k}`} />
             {/* Rastro aceso atrás do carro */}
             <path
               ref={rastroRef}
               d={geo.d}
               fill="none"
               stroke="#ffc20e"
-              strokeWidth="4"
+              strokeWidth={4 * Math.max(geo.k, 0.7)}
               strokeLinecap="round"
               style={{ filter: "drop-shadow(0 0 6px rgba(255,194,14,0.9))" }}
             />
@@ -234,9 +252,16 @@ export function PistaRolagem({ children }: { children: ReactNode }) {
             <path ref={caminhoRef} d={geo.d} fill="none" stroke="none" />
 
             {/* Linha de chegada */}
-            <rect x={geo.fimX - ESTRADA / 2} y={geo.fimY - 8} width={ESTRADA} height="16" fill="url(#xadrez)" />
-            <rect x={geo.fimX - ESTRADA / 2} y={geo.fimY + 8} width={ESTRADA} height="3" fill="#000" opacity="0.35" />
-            <g transform={`translate(${geo.fimX + ESTRADA / 2 + 12} ${geo.fimY - 60})`}>
+            <rect x={geo.fimX - geo.estrada / 2} y={geo.fimY - 8 * geo.k} width={geo.estrada} height={16 * geo.k} fill="url(#xadrez)" />
+            <rect x={geo.fimX - geo.estrada / 2} y={geo.fimY + 8 * geo.k} width={geo.estrada} height="3" fill="#000" opacity="0.35" />
+            {/* No celular a bandeira fica do lado esquerdo da pista (espelhada) para não sair da tela. */}
+            <g
+              transform={
+                geo.k < 1
+                  ? `translate(${geo.fimX - geo.estrada / 2 - 6} ${geo.fimY - 60 * geo.k}) scale(${-geo.k} ${geo.k})`
+                  : `translate(${geo.fimX + ESTRADA / 2 + 12} ${geo.fimY - 60})`
+              }
+            >
               <ellipse cx="2" cy="68" rx="7" ry="2.5" fill="#000" opacity="0.3" />
               <rect x="0" y="0" width="4" height="68" rx="2" fill="url(#mastro)" />
               <circle cx="2" cy="0" r="3" fill="url(#mastro)" />

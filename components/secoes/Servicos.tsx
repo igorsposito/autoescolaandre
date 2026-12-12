@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { ArrowRight, Car, Check, Motorbike } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icones";
-import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
 import { Reveal, RevealItem, RevealList } from "@/components/Reveal";
 import { PlacaAtencao, PlacaProibidoPedestre, PlacaVelocidade } from "@/components/Sinalizacao";
 import { mensagens, whatsappLink } from "@/lib/site";
@@ -11,19 +10,22 @@ const servicos = [
     titulo: "Primeira habilitação",
     texto: "Para quem vai tirar a CNH pela primeira vez, de carro, de moto ou as duas. A gente explica cada etapa, dos exames até o dia da prova prática.",
     mensagem: mensagens.primeiraHabilitacao,
-    foto: "Aluno na primeira aula",
+    foto: "/imagens/servicos/primeira-habilitacao.webp",
+    alt: "Mão segurando a carteira de habilitação dentro do carro",
   },
   {
     titulo: "Adição de categoria",
     texto: "Já dirige carro e quer pilotar moto, ou o contrário? Você mantém a sua CNH e inclui a nova categoria com aulas práticas e o exame.",
     mensagem: mensagens.adicao,
-    foto: "Aula de moto",
+    foto: "/imagens/servicos/adicao-categoria.webp",
+    alt: "Motociclista fazendo curva entre cones em pista de treino",
   },
   {
     titulo: "Renovação de CNH",
     texto: "CNH vencendo ou já vencida? Orientamos sobre o exame médico, os documentos e o que fazer para renovar sem dor de cabeça.",
     mensagem: mensagens.renovacao,
-    foto: "Atendimento na recepção",
+    foto: "/imagens/servicos/renovacao.webp",
+    alt: "Mão segurando a carteira de habilitação e a chave do carro",
   },
 ];
 
@@ -51,11 +53,14 @@ export function Servicos() {
                 <span aria-hidden="true" className="font-display text-2xl font-bold text-vermelho md:text-3xl">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <div className="hidden aspect-[4/3] overflow-hidden rounded-2xl md:block">
-                  {/* TODO: foto do serviço. Trocar por <Image src="/imagens/..." alt="..." fill sizes="176px" className="object-cover" /> */}
-                  <div className="h-full w-full transition-transform duration-500 group-hover:scale-105">
-                    <PhotoPlaceholder legenda={s.foto} />
-                  </div>
+                <div className="relative hidden aspect-[4/3] overflow-hidden rounded-2xl md:block">
+                  <Image
+                    src={s.foto}
+                    alt={s.alt}
+                    fill
+                    sizes="176px"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
                 </div>
                 <div>
                   <h3 className="font-display text-2xl font-bold tracking-tight text-azul sm:text-3xl">{s.titulo}</h3>
@@ -146,9 +151,13 @@ export function Servicos() {
                     A
                   </span>
                   <div className="relative aspect-[16/8] overflow-hidden rounded-2xl">
-                    {/* TODO: foto de aula de moto. Trocar por:
-                        <Image src="/imagens/hero/aula-moto.jpg" alt="Aluno em aula prática de moto da Autoescola André" fill sizes="(min-width: 1024px) 400px, 100vw" className="object-cover" /> */}
-                    <PhotoPlaceholder icone={Motorbike} legenda="Aula prática de moto" />
+                    <Image
+                      src="/imagens/moto/aula-moto-02.webp"
+                      alt="Aluna em aula prática de moto, com o instrutor da Autoescola André orientando ao lado"
+                      fill
+                      sizes="(min-width: 1024px) 420px, 100vw"
+                      className="object-cover object-[center_58%] transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
                   </div>
                   <span className="-mt-7 ml-5 relative grid h-14 w-14 place-items-center rounded-2xl bg-vermelho text-white ring-4 ring-white" aria-hidden="true">
                     <Motorbike size={28} />

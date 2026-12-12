@@ -93,7 +93,7 @@ export function Aprovados() {
             as fotos descritas estão no mosaico acima. Pausa no hover. */}
         <div
           aria-hidden="true"
-          className="faixa-fotos relative -mx-5 mt-6 overflow-hidden py-5 [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)] sm:-mx-8 sm:mt-8 lg:mx-0"
+          className="faixa-fotos relative -ml-5 mt-6 overflow-hidden py-5 [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)] sm:-ml-8 sm:mt-8 lg:ml-0"
         >
           <ul className="faixa-fotos-trilho flex w-max gap-4">
             {[...faixaFotos, ...faixaFotos].map((src, i) => (
@@ -167,7 +167,7 @@ export function Aprovados() {
 
         {/* Faixa de avaliações curtas rolando sozinha (pausa no hover) */}
         <Reveal className="mt-10">
-          <div className="faixa-avaliacoes -mx-5 overflow-hidden py-4 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] sm:-mx-8 lg:mx-0">
+          <div className="faixa-avaliacoes -ml-5 overflow-hidden py-4 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] sm:-ml-8 lg:ml-0">
             <ul className="faixa-avaliacoes-trilho flex w-max gap-4">
               {[...avaliacoesCurtas, ...avaliacoesCurtas].map((a, i) => (
                 <li

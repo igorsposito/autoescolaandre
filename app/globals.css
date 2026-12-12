@@ -153,6 +153,15 @@
   }
 
   /* Seções que têm a pista com o carrinho na lateral direita: abre espaço para ela. */
+  /* Celular e tablet: pista estreita na borda direita. */
+  .com-pista {
+    padding-right: 3.75rem;
+  }
+  @media (min-width: 640px) {
+    .com-pista {
+      padding-right: 5rem;
+    }
+  }
   @media (min-width: 1024px) {
     .com-pista {
       padding-right: 11rem;
@@ -249,7 +258,7 @@
 }
 
 .hero-seta {
-  @apply pointer-events-auto absolute top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-azul shadow-[0_10px_25px_-10px_rgba(7,31,77,0.55)] ring-1 ring-azul/10 backdrop-blur-sm transition-[scale,background-color] duration-300 hover:scale-110 hover:bg-white active:scale-95 lg:h-12 lg:w-12;
+  @apply pointer-events-auto absolute z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-azul shadow-[0_10px_25px_-10px_rgba(7,31,77,0.55)] ring-1 ring-azul/10 backdrop-blur-sm transition-[scale,background-color] duration-300 hover:scale-110 hover:bg-white active:scale-95 lg:h-12 lg:w-12;
 }
 
 .hero-pista {
