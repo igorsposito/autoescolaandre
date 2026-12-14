@@ -7,6 +7,7 @@ import { Contato } from "@/components/secoes/Contato";
 import { CtaFinal } from "@/components/secoes/CtaFinal";
 import { Duvidas } from "@/components/secoes/Duvidas";
 import { Hero } from "@/components/secoes/Hero";
+import { Manuais } from "@/components/secoes/Manuais";
 import { Numeros } from "@/components/secoes/Numeros";
 import { PorQue } from "@/components/secoes/PorQue";
 import { Servicos } from "@/components/secoes/Servicos";
@@ -25,6 +26,7 @@ export default function Home() {
           <Aprovados />
         </PistaRolagem>
         <PorQue />
+        <Manuais />
         <Duvidas />
         <Contato />
         <CtaFinal />
